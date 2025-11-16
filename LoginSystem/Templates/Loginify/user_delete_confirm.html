@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete User</title>
+</head>
+<body>
+    <h2>Delete User</h2>
+
+    {% if user %}
+        <p>Are you sure you want to delete the user with email: <b>{{ user.Email }}</b>?</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Yes, Delete</button>
+            <a href="{% url 'user_list' %}">Cancel</a>
+        </form>
+        
+    {% elif error %}
+         <p style="color: red;">{{ error }}</p>
+         <a href="{% url 'user_list' %}">Back to User List</a>
+    {% else %}
+        <p>Please specify a user to delete via the <a href="{% url 'user_list' %}">user list</a>.</p>
+    {% endif %}
+    
+</body>
+</html>

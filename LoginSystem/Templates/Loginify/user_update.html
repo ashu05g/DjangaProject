@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update User</title>
+</head>
+<body>
+    <h2>Update User Details</h2>
+    
+    {% if user %}
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="username_pk" value="{{ user.Username }}">
+        
+        <div>
+            <label>Username (Primary Key - Cannot Change):</label>
+            <input type="text" value="{{ user.Username }}" disabled>
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ user.Email }}" required>
+        </div>
+
+        
+        <button type="submit">Update User</button>
+    </form>
+    {% elif error %}
+         <p style="color: red;">{{ error }}</p>
+    {% else %}
+        <p>Please specify a user to update via the <a href="{% url 'user_list' %}">user list</a>.</p>
+    {% endif %}
+    
+    <br>
+    <a href="{% url 'user_list' %}">Back to User List</a>
+</body>
+</html>

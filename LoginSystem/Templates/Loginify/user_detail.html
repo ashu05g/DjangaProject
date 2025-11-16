@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find User</title>
+</head>
+<body>
+    <h2>Find User by Email</h2>
+    <form method="GET">
+        <label>Enter Email:</label>
+        <input type="email" name="email" required>
+        <button type="submit">Find</button>
+    </form>
+
+    <hr>
+
+    {% if user %}
+        <h3>User Details</h3>
+        <p><b>Username:</b> {{ user.Username }}</p>
+        <p><b>Email:</b> {{ user.Email }}</p>
+        <p><b>Password:</b> {{ user.Password }}</p>
+    {% else %}
+        {% if request.GET.email %}
+            <p style="color: red;">No user found with email: {{ request.GET.email }}</p>
+        {% endif %}
+    {% endif %}
+    <br>
+    <a href="{% url 'success' %}">Back to Home</a>
+</body>
+</html>

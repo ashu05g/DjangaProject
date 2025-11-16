@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Success!</title>
+</head>
+<body>
+    <h2>Login Successful!</h2>
+    <p>Welcome, <b>{{ username }}</b>!</p>
+    <p>You have successfully logged in.</p>
+    
+    <hr>
+    <h3>User Management</h3>
+    <ul>
+        <li><a href="{% url 'user_list' %}">View All Users</a></li>
+        <li><a href="{% url 'user_detail' %}">Find a Specific User</a></li>
+    </ul>
+    <hr>
+    <p><a href="{% url 'login' %}">Logout</a></p>
+</body>
+</html>

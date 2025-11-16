@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h2>All User Details</h2>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.Username }}</td>
+            <td>{{ user.Email }}</td>
+            <td>
+                <a href="{% url 'user_update' %}?email={{ user.Email }}">Update</a> |
+                <a href="{% url 'user_delete' %}?email={{ user.Email }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{% url 'success' %}">Back to Home</a>
+</body>
+</html>
